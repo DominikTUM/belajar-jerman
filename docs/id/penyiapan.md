@@ -35,6 +35,7 @@ Registrasi **terbuka** secara bawaan: siapa pun bisa membuat akun. Untuk menutup
 | `MONGO_URL` / `MONGO_DB` | `mongodb://localhost:27017` / `belajar-jerman` | MongoDB |
 | `REDIS_URL` | `redis://localhost:6379` | Redis |
 | `ELASTICSEARCH_URL` | `http://localhost:9200` | Elasticsearch |
+| `ELASTICSEARCH_ENABLED` | `true` | `false` mematikan Elasticsearch sepenuhnya (pencarian berjalan lokal di browser) |
 | `AUTO_SEED` | `false` | seed saat start jika database kosong |
 | `ALLOW_REGISTRATION` | `true` | mengizinkan akun baru |
 | `PUBLIC_URL` | – | URL publik (untuk panduan MCP) |

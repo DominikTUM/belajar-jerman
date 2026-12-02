@@ -45,7 +45,7 @@ const uidOf = (req: AuthedRequest) => req.userOid!;
 app.get(
   '/api/health',
   h(async (_req, res) => {
-    const checks = await Promise.allSettled([client.db('admin').command({ ping: 1 }), redis.ping(), es.ping()]);
+    const checks = await Promise.allSettled([client.db('admin').command({ ping: 1 }), redis.ping(), config.esEnabled ? es.ping() : Promise.resolve(false)]);
     const [mongo, red, search] = checks.map((c) => c.status === 'fulfilled');
     res.status(mongo && red ? 200 : 503).json({ ok: mongo && red, mongo, redis: red, elasticsearch: search });
   }),

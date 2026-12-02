@@ -41,8 +41,12 @@ export async function seedContent(log: (m: string) => void = console.log) {
   await col.meta().updateOne({ _id: 'contentVersion' }, { $set: { value: version, updatedAt: new Date() } }, { upsert: true });
   log(`Content-Version: ${version}`);
 
-  const n = await reindexVocabulary(vocab.map(({ _id, ...v }) => ({ id: _id, ...v })) as never);
-  log(`Elasticsearch: ${n} Einträge indexiert`);
+  try {
+    const n = await reindexVocabulary(vocab.map(({ _id, ...v }) => ({ id: _id, ...v })) as never);
+    log(`Elasticsearch: ${n} Einträge indexiert`);
+  } catch (e) {
+    log(`Elasticsearch übersprungen (nicht erreichbar): ${(e as Error).message}`);
+  }
 
   // invalidate cached bundles
   try {

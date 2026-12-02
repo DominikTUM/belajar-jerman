@@ -55,12 +55,14 @@ const dictMapping = {
 };
 
 export async function ensureIndices() {
+  if (!config.esEnabled) return;
   if (!(await es.indices.exists({ index: VOCAB_INDEX }))) await es.indices.create({ index: VOCAB_INDEX, ...vocabMapping });
   if (!(await es.indices.exists({ index: DICT_INDEX }))) await es.indices.create({ index: DICT_INDEX, ...dictMapping });
 }
 
 /** Recreate the vocabulary index from content (called by the seed script). */
 export async function reindexVocabulary(vocab: VocabEntry[]) {
+  if (!config.esEnabled) return 0;
   if (await es.indices.exists({ index: VOCAB_INDEX })) await es.indices.delete({ index: VOCAB_INDEX });
   await es.indices.create({ index: VOCAB_INDEX, ...vocabMapping });
   const docs: VocabSearchDoc[] = vocab.map((v) => ({ ref: v.id, word: v.word, lemma: lemmaOf(v.word), tr: v.tr, pos: v.pos, level: v.level, note: v.note, example: v.ex, exampleTr: v.exTr }));
@@ -71,6 +73,7 @@ export async function reindexVocabulary(vocab: VocabEntry[]) {
 }
 
 export async function indexDictionaryEntry(lang: string, word: string, definitions: string[]) {
+  if (!config.esEnabled) return;
   await es.index({ index: DICT_INDEX, id: `${lang}:${word}`, document: { lang, word, definitions: definitions.join(' | ') } });
 }
 
@@ -83,6 +86,7 @@ export interface SearchHit {
 }
 
 export async function searchVocabulary(q: string, size = 40): Promise<SearchHit[]> {
+  if (!config.esEnabled) throw new Error('Elasticsearch ist deaktiviert');
   const r = await es.search<VocabSearchDoc>({
     index: VOCAB_INDEX,
     size,
@@ -112,6 +116,7 @@ export async function searchVocabulary(q: string, size = 40): Promise<SearchHit[
 }
 
 export async function searchDictionary(q: string, lang?: string, size = 15) {
+  if (!config.esEnabled) return [];
   const r = await es.search<{ lang: string; word: string; definitions: string }>({
     index: DICT_INDEX,
     size,

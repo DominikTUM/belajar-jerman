@@ -35,6 +35,7 @@ Die Registrierung ist standardmäßig **offen** (Mehrbenutzerbetrieb). Mit `ALLO
 | `MONGO_URL` / `MONGO_DB` | `mongodb://localhost:27017` / `belajar-jerman` | MongoDB |
 | `REDIS_URL` | `redis://localhost:6379` | Redis |
 | `ELASTICSEARCH_URL` | `http://localhost:9200` | Elasticsearch |
+| `ELASTICSEARCH_ENABLED` | `true` | `false` schaltet Elasticsearch komplett ab (Suche läuft dann lokal im Browser) |
 | `AUTO_SEED` | `false` | beim Start seeden, wenn die Datenbank leer ist |
 | `ALLOW_REGISTRATION` | `true` | neue Accounts erlauben |
 | `PUBLIC_URL` | – | öffentliche URL (für die MCP-Anleitung) |

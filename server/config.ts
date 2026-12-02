@@ -5,6 +5,8 @@ export const config = {
   mongoUrl: env.MONGO_URL ?? 'mongodb://localhost:27017',
   mongoDb: env.MONGO_DB ?? 'belajar-jerman',
   redisUrl: env.REDIS_URL ?? 'redis://localhost:6379',
+  // ELASTICSEARCH_ENABLED=false schaltet Elasticsearch komplett ab (kein Index, keine Verbindungsversuche)
+  esEnabled: (env.ELASTICSEARCH_ENABLED ?? 'true') !== 'false',
   esUrl: env.ELASTICSEARCH_URL ?? 'http://localhost:9200',
   esIndexPrefix: env.ES_INDEX_PREFIX ?? 'belajar-jerman',
   allowRegistration: env.ALLOW_REGISTRATION !== 'false',
