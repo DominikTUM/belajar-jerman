@@ -114,7 +114,7 @@ export function ProgressPage() {
               <div className="mb-1.5 text-sm font-medium">{t(d.name)}</div>
               <StageBar
                 total={d.total}
-                parts={STAGES.map((s, i) => ({ label: STAGE_NAMES[i], value: d.counts[s] }))}
+                parts={STAGES.map((s, i) => ({ label: t(STAGE_NAMES[i]), value: d.counts[s] }))}
               />
             </div>
           ))}

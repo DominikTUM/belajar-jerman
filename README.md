@@ -47,6 +47,11 @@ Stack: React/Vite, Express, Node 24 (TypeScript native), MongoDB, Redis, Elastic
 
 Konten ada di `src/content/data/de/` (kosakata `kata|arti|pos|contoh|terjemahan|catatan`, tata bahasa, bacaan).
 
+## Dokumentasi
+
+- [Bahasa Indonesia](docs/id/README.md): tur fitur dengan tangkapan layar
+- [Deutsch](docs/de/README.md): Feature-Tour mit Screenshots
+
 ## Lisensi
 
 MIT

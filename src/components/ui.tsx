@@ -119,7 +119,7 @@ const STAGE_COLORS: Record<Stage, string> = {
 };
 export function StageBadge({ stage, started = true }: { stage: Stage; started?: boolean }) {
   if (!started) return <span className="text-xs text-stone-400">–</span>;
-  return <span className={cx('rounded-md px-1.5 py-0.5 text-xs font-medium', STAGE_COLORS[stage])}>{STAGE_LABEL[stage]}</span>;
+  return <span className={cx('rounded-md px-1.5 py-0.5 text-xs font-medium', STAGE_COLORS[stage])}>{t(STAGE_LABEL[stage])}</span>;
 }
 
 export function ProgressBar({ value, max, className, color = 'bg-nila-600' }: { value: number; max: number; className?: string; color?: string }) {

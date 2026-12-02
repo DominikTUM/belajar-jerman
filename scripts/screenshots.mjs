@@ -1,4 +1,4 @@
-// Takes the screenshots used in docs/ (German and English UI, phone and desktop).
+// Takes the screenshots used in docs/ (Indonesian and German UI, phone and desktop).
 // Usage: node scripts/screenshots.mjs <baseUrl> <chromePath> <outDir>
 // Needs a running app with ALLOW_REGISTRATION=true, ORIGIN=<baseUrl>, RP_ID=localhost and seeded content.
 // Registers a throw-away user per language with a virtual passkey and reviews a few cards for realistic data.
@@ -9,8 +9,8 @@ const [base = 'http://localhost:3999', chrome, out = 'docs/screenshots'] = proce
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const L = {
-  de: { create: 'Passkey erstellen', reveal: 'Aufdecken', good: 'Gut', check: 'Prüfen', again: 'Nochmal', analyze: 'Analys' },
-  en: { create: 'Create passkey', reveal: 'Reveal', good: 'Good', check: 'Check', again: 'Again', analyze: 'Analy' },
+  id: { create: 'Buat passkey', reveal: 'Tampilkan', good: 'Bagus', check: 'Periksa', again: 'Ulangi', greet: 'Selamat' },
+  de: { create: 'Passkey erstellen', reveal: 'Aufdecken', good: 'Gut', check: 'Prüfen', again: 'Nochmal', greet: 'Guten' },
 };
 
 const PAGES = [
@@ -31,7 +31,7 @@ const PAGES = [
 
 const browser = await puppeteer.launch({ executablePath: chrome, headless: true, args: ['--no-sandbox'] });
 
-for (const lang of ['de', 'en']) {
+for (const lang of ['id', 'de']) {
   const T = L[lang];
   const dir = `${out}/${lang}`;
   mkdirSync(dir, { recursive: true });
@@ -65,10 +65,10 @@ for (const lang of ['de', 'en']) {
 
   // login + registration
   await page.goto(base, { waitUntil: 'networkidle0' });
-  await page.type('input[autocomplete^=username]', `docs${lang}`);
+  await page.type('input[autocomplete^=username]', `docs${lang}${Date.now().toString(36)}`);
   await shot('login');
   await clickText(T.create);
-  await page.waitForFunction(() => document.body.innerText.includes('Selamat'), { timeout: 15000 });
+  await page.waitForFunction((g) => document.body.innerText.includes(g), { timeout: 15000 }, T.greet);
   await settle();
 
   // review a few cards: capture front and back once, then answer
