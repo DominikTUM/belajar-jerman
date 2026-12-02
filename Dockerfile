@@ -21,7 +21,6 @@ RUN npm ci --omit=dev && npm cache clean --force && rm -rf /usr/local/lib/node_m
 COPY server ./server
 COPY scripts/seed.ts ./scripts/seed.ts
 COPY src/content ./src/content
-COPY src/lib/morph.ts ./src/lib/morph.ts
 COPY --from=build /app/dist ./dist
 USER node
 EXPOSE 3000
