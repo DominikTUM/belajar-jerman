@@ -5,6 +5,14 @@ Antarmuka dalam bahasa Indonesia, materi dalam bahasa Jerman.
 
 *Deutsch: Lern-App für Indonesier, die Deutsch lernen (A1–B1). Oberfläche auf Indonesisch, Deutsch umschaltbar.*
 
+## Dukung proyek ini
+
+[![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.com/donate/?hosted_button_id=TNSYA2FQA3RP8)
+
+Belajar Jerman gratis digunakan. Jika aplikasi ini membantu belajarmu, donasi sangat berarti: dana ini membiayai konten baru, latihan, dan layanan hosting.
+
+*Unterstützen: Wenn dir die App hilft, freue ich mich über eine Spende per PayPal (Button oben).*
+
 ## Fitur
 
 - **Kosakata** A1–B1 (~680 kata) dengan artikel (der/die/das), bentuk jamak, contoh kalimat, dan terjemahan
