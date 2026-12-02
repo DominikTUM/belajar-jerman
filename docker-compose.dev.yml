@@ -1,0 +1,29 @@
+# Local development infrastructure: MongoDB, Redis, Elasticsearch.
+# Start: docker compose -f docker-compose.dev.yml up -d
+# Own project name so it never replaces the containers of docker-compose.yml (production stack).
+name: belajar-jerman-dev
+services:
+  mongo:
+    image: mongo:8.0
+    ports: ["27017:27017"]
+    volumes: [mongo-data:/data/db]
+
+  redis:
+    image: redis:7.4-alpine
+    ports: ["6379:6379"]
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: [redis-data:/data]
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    ports: ["9200:9200"]
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    volumes: [es-data:/usr/share/elasticsearch/data]
+
+volumes:
+  mongo-data:
+  redis-data:
+  es-data:

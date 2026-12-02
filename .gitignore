@@ -1,0 +1,12 @@
+node_modules/
+dist/
+/data/
+*.db
+*.db-wal
+*.db-shm
+*.tsbuildinfo
+.env
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+dump.rdb

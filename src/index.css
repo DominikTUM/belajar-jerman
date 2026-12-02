@@ -1,0 +1,128 @@
+@import 'tailwindcss';
+
+/* Palette inspired by batik dyes: nila (indigo), soga (brown), cream */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --color-nila-50: #eef0fb;
+  --color-nila-100: #dfe2f7;
+  --color-nila-200: #c3c8f0;
+  --color-nila-300: #9ba2e4;
+  --color-nila-400: #7277d5;
+  --color-nila-500: #5554c7;
+  --color-nila-600: #4840b8;
+  --color-nila-700: #3d34a0;
+  --color-nila-800: #332e82;
+  --color-nila-900: #2d2b67;
+  --color-nila-950: #1b193c;
+
+  --color-soga-50: #fbf6ef;
+  --color-soga-100: #f5e9d6;
+  --color-soga-200: #ead0ab;
+  --color-soga-300: #dcb077;
+  --color-soga-400: #d0904d;
+  --color-soga-500: #c47636;
+  --color-soga-600: #ad5d2b;
+  --color-soga-700: #904626;
+  --color-soga-800: #763a25;
+  --color-soga-900: #613121;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-soga-50 text-stone-900 antialiased dark:bg-stone-950 dark:text-stone-100;
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* Rendered markdown (grammar lessons) */
+.prose-lesson {
+  @apply text-[15px] leading-relaxed text-stone-800 dark:text-stone-200;
+}
+.prose-lesson h2 {
+  @apply mt-6 mb-2 text-lg font-semibold text-nila-800 dark:text-nila-200;
+}
+.prose-lesson h3 {
+  @apply mt-5 mb-2 text-base font-semibold text-nila-800 dark:text-nila-200;
+}
+.prose-lesson p {
+  @apply my-2;
+}
+.prose-lesson ul,
+.prose-lesson ol {
+  @apply my-2 ml-5 list-disc space-y-1;
+}
+.prose-lesson ol {
+  @apply list-decimal;
+}
+.prose-lesson blockquote {
+  @apply my-3 rounded-r-lg border-l-4 border-soga-400 bg-soga-100/60 px-4 py-2 dark:bg-stone-800/60;
+}
+.prose-lesson blockquote p {
+  @apply my-1;
+}
+.prose-lesson table {
+  @apply my-3 w-full border-collapse text-sm;
+}
+.prose-lesson th {
+  @apply border-b-2 border-nila-200 px-2 py-1.5 text-left font-semibold dark:border-nila-800;
+}
+.prose-lesson td {
+  @apply border-b border-stone-200 px-2 py-1.5 align-top dark:border-stone-800;
+}
+.prose-lesson .table-wrap {
+  @apply -mx-1 overflow-x-auto px-1;
+}
+.prose-lesson em {
+  @apply text-nila-700 not-italic dark:text-nila-300;
+}
+.prose-lesson strong {
+  @apply font-semibold;
+}
+.prose-lesson code {
+  @apply rounded bg-stone-200 px-1 dark:bg-stone-800;
+}
+
+/* Chart fills: light/dark steps are chosen separately (not auto-inverted) */
+.heat-cell {
+  fill: var(--l);
+  background-color: var(--l);
+}
+@media (prefers-color-scheme: dark) {
+  .heat-cell {
+    fill: var(--d);
+    background-color: var(--d);
+  }
+}
+
+.pb-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 4.5rem);
+}
+@media (min-width: 768px) {
+  .pb-safe {
+    padding-bottom: 2rem;
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: pop 0.18s ease-out;
+}
